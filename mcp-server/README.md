@@ -42,7 +42,7 @@ An OAuth sign-in reaches every workspace the user belongs to, each with its own 
 ## Local setup
 
 ```bash
-bun install
+pnpm install
 export FLOWSERY_API_KEY="flow_ws_xxxxx"
 ```
 
