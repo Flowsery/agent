@@ -1,0 +1,29 @@
+gemini-extension.json
+  s_645be8adecd724::t_a2a198bdc72e5f 3
+kiro-power/plugin.json
+  s_645be8adecd724::t_f6c171981a5ed0 4
+lhm.plugin.json
+  s_645be8adecd724::t_4167e086694a21 4
+mcp-server/package.json
+  s_645be8adecd724::t_7935ecde75ad37 3
+mcp-server/src/index.ts
+  s_645be8adecd724::t_a44ec205feca1a 1636-1646,1735-1739
+package.json
+  s_645be8adecd724::t_d6afa0090e62f2 3
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "4d09cffff9236bf8df7d5e31a053d59bdee5b521",
+  "prompts": {},
+  "sessions": {
+    "s_645be8adecd724": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "f3928954-f37d-41c3-8984-c1ed7915c876",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Taras Shynkarenko <contact@tarasshynkarenko.com>"
+    }
+  }
+}
