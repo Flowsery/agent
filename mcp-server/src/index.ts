@@ -1633,6 +1633,17 @@ const sendJsonRpcError = (
   res.end(JSON.stringify({ jsonrpc: "2.0", id: id ?? null, error: { code, message } }));
 };
 
+const sendMethodNotAllowed = (res: ServerResponse) => {
+  res.writeHead(405, { "Content-Type": "application/json", Allow: "POST" });
+  res.end(
+    JSON.stringify({
+      jsonrpc: "2.0",
+      id: null,
+      error: { code: -32000, message: "Method not allowed. This server is stateless and takes POST only." },
+    }),
+  );
+};
+
 const isDiscoverRequest = (body: unknown): body is JsonRpcRequest =>
   !!body && typeof body === "object" && (body as JsonRpcRequest).method === "server/discover";
 
@@ -1719,6 +1730,11 @@ const main = async (): Promise<void> => {
             sendUnauthorized(oauthConfig, res, verdict.error);
             return;
           }
+        }
+
+        if (req.method !== "POST") {
+          sendMethodNotAllowed(res);
+          return;
         }
 
         const token = bearerToken || API_TOKEN;
