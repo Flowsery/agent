@@ -1,5 +1,5 @@
-import type { Transport } from "@modelcontextprotocol/sdk/shared/transport.js";
-import type { JSONRPCMessage } from "@modelcontextprotocol/sdk/types.js";
+import type { Transport } from '@modelcontextprotocol/sdk/shared/transport.js';
+import type { JSONRPCMessage } from '@modelcontextprotocol/sdk/types.js';
 
 type JsonSchema = Record<string, unknown>;
 type ListedTool = { inputSchema?: JsonSchema; outputSchema?: JsonSchema };
@@ -12,7 +12,7 @@ const withoutDialect = (schema?: JsonSchema): JsonSchema | undefined => {
 };
 
 const dropSchemaDialect = (message: JSONRPCMessage): JSONRPCMessage => {
-  if (!("result" in message) || !Array.isArray(message.result.tools)) return message;
+  if (!('result' in message) || !Array.isArray(message.result.tools)) return message;
   const tools = (message.result.tools as ListedTool[]).map((tool) => ({
     ...tool,
     inputSchema: withoutDialect(tool.inputSchema),
