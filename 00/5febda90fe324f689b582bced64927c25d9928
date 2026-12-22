@@ -1,0 +1,49 @@
+gemini-extension.json
+  s_503a074ff52fa7::t_00efeef61815c4 3
+kiro-power/plugin.json
+  s_503a074ff52fa7::t_bd958465a0c11f 4
+kiro-power/skills/flowsery/SKILL.md
+  s_503a074ff52fa7::t_c6fac72140e065 15
+kiro-power/skills/flowsery/references/writes.md
+  s_08385652aa5102::t_5925bb5f1149c7 48
+lhm.plugin.json
+  s_503a074ff52fa7::t_32aace62f59f1f 4
+mcp-server/package.json
+  s_503a074ff52fa7::t_3fb0c25ca88d11 3
+mcp-server/src/index.ts
+  s_08385652aa5102::t_3fb1b9f0b9b72f 1290,1302
+package.json
+  s_503a074ff52fa7::t_eebade6a92f411 3
+rakazo/plugin.json
+  s_503a074ff52fa7::t_24b9e34ba2437d 4
+rakazo/skills/flowsery/SKILL.md
+  s_503a074ff52fa7::t_657c3d829cc44b 15
+rakazo/skills/flowsery/references/writes.md
+  s_08385652aa5102::t_e55b6717721591 48
+skills/flowsery/SKILL.md
+  s_503a074ff52fa7::t_1733982741c0f8 8,151,208
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "005febda90fe324f689b582bced64927c25d9928",
+  "prompts": {},
+  "sessions": {
+    "s_08385652aa5102": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "aa465e24-f233-404a-bcdb-a9025564a9c4",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Taras Shynkarenko <contact@tarasshynkarenko.com>"
+    },
+    "s_503a074ff52fa7": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ccc558f7-ac40-497a-a316-9abb6e2d85f8",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Taras Shynkarenko <contact@tarasshynkarenko.com>"
+    }
+  }
+}
