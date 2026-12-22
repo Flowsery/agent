@@ -1287,7 +1287,7 @@ const createMcpServer = (apiClient?: RestClient): McpServer => {
     {
       title: 'Track Payment',
       description:
-        "Record an analytics payment; this never charges a customer, moves money, or issues a refund. Revenue appears in get_overview, get_timeseries, every breakdown's revenue column, and the visitor profile. Skip it when the site's provider (Stripe, LemonSqueezy, Polar, and other connected providers) is tracked automatically, or the revenue is counted twice; use track_goal for conversions without revenue. transactionId must be unique: a repeated id is rejected, not deduplicated. A new payment also records a payment goal completion (free_trial when amount is 0); isRenewal skips that. isRefund with an existing transactionId overwrites that payment's recorded refund amount and any supplied customer attribution instead of adding a row. Attribution looks up a known visitor by visitorUid, customerId, or email; with no match the revenue is kept but its source shows as Unknown. Send email and name only when the user supplied them and wants the payment attributed. Undo with delete_payments. Requires websiteId or domain with a workspace token.",
+        "Record an analytics payment; this never charges a customer, moves money, or issues a refund. Revenue appears in get_overview, get_timeseries, every breakdown's revenue column, and the visitor profile. Skip it when the site's provider (Stripe, LemonSqueezy, Polar, and other connected providers) is tracked automatically, or the revenue is counted twice; use track_goal for conversions without revenue. transactionId must be unique per website: an id already recorded for the website is rejected with 409, not deduplicated, and two websites may use the same id. A new payment also records a payment goal completion (free_trial when amount is 0); isRenewal skips that. isRefund with an existing transactionId overwrites that payment's recorded refund amount and any supplied customer attribution instead of adding a row. Attribution looks up a known visitor by visitorUid, customerId, or email; with no match the revenue is kept but its source shows as Unknown. Send email and name only when the user supplied them and wants the payment attributed. Undo with delete_payments. Requires websiteId or domain with a workspace token.",
       inputSchema: {
         ...websiteSelectorFields,
         amount: z
@@ -1299,7 +1299,7 @@ const createMcpServer = (apiClient?: RestClient): McpServer => {
         transactionId: z
           .string()
           .describe(
-            'Unique transaction ID from the payment provider. Must not repeat across payments; reuse it only with isRefund to mark that payment refunded.'
+            'Unique transaction ID from the payment provider. Must not repeat across the payments of one website; reuse it only with isRefund to mark that payment refunded.'
           ),
         visitorUid: z
           .string()

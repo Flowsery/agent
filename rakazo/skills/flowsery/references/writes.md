@@ -45,7 +45,7 @@ now), `customerIp` and `customerUserAgent`.
 
 - Skip it when the site's payment provider (Stripe, LemonSqueezy, Polar and others) is
   already connected, or the revenue is counted twice.
-- `transactionId` must be unique; a repeated one is rejected, not deduplicated.
+- `transactionId` must be unique per website; a repeated one is rejected, not deduplicated.
 - A new payment also records a `payment` goal completion, or `free_trial` when `amount` is
   0. `isRenewal: true` counts the revenue without recording that goal.
 - Attribution looks up a known visitor by `visitorUid`, `customerId` or `email`. With no

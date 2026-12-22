@@ -5,7 +5,7 @@ description: >
   Retrieve real-time visitor counts, time series data, breakdowns by 25 dimensions (device,
   page, country, referrer, campaign, channel, UTM params, exit links, etc.), visitor profiles
   with activity timelines, custom goal tracking, and revenue attribution.
-last-updated: 2026-11-16
+last-updated: 2026-12-22
 allowed-tools: Bash(./scripts/flowsery.js:*)
 ---
 
@@ -148,7 +148,7 @@ All breakdown commands return rows with `value`, `visitors`, `revenue` and `perc
 
 | Command                                                                                        | Description                      |
 | ---------------------------------------------------------------------------------------------- | -------------------------------- |
-| `./scripts/flowsery.js payments:create --amount 29.99 --currency USD --transaction-id pay_123` | Record a payment. `--amount` is required; `--currency` defaults to `USD`; `--timestamp <ISO>` backdates it (default: now). The transaction id must be unique: sending one that exists returns 409, so do not retry a payment that already went through. `--refund` with an existing id marks that payment refunded instead of adding a record. Also records a `payment` goal. Attribution flags: `--visitor-uid`, `--session-uid`, `--customer-id`, `--email`, `--name`, `--timezone <IANA>`. From a server that cannot match the payment to a visitor, `--customer-ip <ip>` and `--customer-user-agent <ua>` pass the buyer's IP and User-Agent at checkout; Flowsery keeps only the country, browser, OS and device it resolves from them |
+| `./scripts/flowsery.js payments:create --amount 29.99 --currency USD --transaction-id pay_123` | Record a payment. `--amount` is required; `--currency` defaults to `USD`; `--timestamp <ISO>` backdates it (default: now). The transaction id must be unique per website: sending one that exists there returns 409, so do not retry a payment that already went through. `--refund` with an existing id marks that payment refunded instead of adding a record. Also records a `payment` goal. Attribution flags: `--visitor-uid`, `--session-uid`, `--customer-id`, `--email`, `--name`, `--timezone <IANA>`. From a server that cannot match the payment to a visitor, `--customer-ip <ip>` and `--customer-user-agent <ua>` pass the buyer's IP and User-Agent at checkout; Flowsery keeps only the country, browser, OS and device it resolves from them |
 | `./scripts/flowsery.js payments:delete --transaction-id pay_123`                               | Permanently delete payments matching all given filters (AND). Needs at least one of `--transaction-id`, `--visitor-id`, `--start-at`, `--end-at`; prefer `--refund` to keep history |
 
 ### Common Flags (all query commands)
@@ -205,7 +205,7 @@ The script prints the HTTP status and the JSON body. The body's `code`, when pre
 | 403    | `permission_denied`                 | The token's role lacks `flowsery.write` in this workspace. Ask a workspace admin for Editor or Admin |
 | 403    | `Upgrade to view this issue`        | On a free trial only the first 10 AI-detected issues are readable                               |
 | 404    | website or visitor not found        | The id belongs to another workspace or website, or does not exist                               |
-| 409    | duplicate transaction id            | `payments:create` sent a transaction id that is already recorded. The payment exists; do not resend |
+| 409    | duplicate transaction id            | `payments:create` sent a transaction id that is already recorded for that website. The payment exists; do not resend |
 | 429    | rate limit                          | Wait the number of seconds in `Retry-After`                                                     |
 
 ## Breakdown Dimensions

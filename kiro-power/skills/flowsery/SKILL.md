@@ -12,7 +12,7 @@ description: >
   issue fixed. Trigger it even for short asks like "traffic this week?", "top pages", "is
   checkout broken?", "how did the launch do" or "where do paying customers come from".
 metadata:
-  last-updated: "2026-11-16"
+  last-updated: "2026-12-22"
 ---
 
 # Flowsery
