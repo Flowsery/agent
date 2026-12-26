@@ -1,0 +1,55 @@
+GEMINI.md
+  s_b0e7bb6639a75b::t_8fcd615aa7c3b0 3,10,21-27
+README.md
+  s_b0e7bb6639a75b::t_181db94fb9d33d 40,180,184,235,238,240,242-244,257,319
+gemini-extension.json
+  s_b0e7bb6639a75b::t_ee45421d9d23e6 3
+kiro-power/plugin.json
+  s_b0e7bb6639a75b::t_21e336ab48c3c8 4
+kiro-power/skills/flowsery/SKILL.md
+  s_b0e7bb6639a75b::t_745176550c9c9c 15,20,31,52-54,60,62-66,69,72-74,76-79
+lhm.plugin.json
+  s_7ee584234bcf11::t_72c279a8bb16ee 4,23-24,55,103,135,141,229,235,239,243,346,365,371,375,471,575,581,585,691,831,837,841,845,902,908,912,916,1030,1036,1040,1147,1260,1266,1270,1377,1490,1496,1500,1607,1720,1726,1730,1837,1950,1956,1960,2067,2180,2186,2190,2297,2410,2416,2420,2527,2640,2646,2650,2757,2870,2876,2880,2987,3100,3106,3110,3217,3330,3336,3340,3447,3560,3566,3570,3677,3770,3776,3780,3918,4034,4040,4044,4052,4295,4301,4305,4352,4503,4509,4513,4521,4691,4697,4701,4719,4891,4897,4901,4931,4988,4994,4998,5018,5078,5084,5088,5100,5149,5208,5214,5218,5238
+mcp-server/README.md
+  s_b0e7bb6639a75b::t_e320464ea7b964 30,38,40,49,67
+mcp-server/package.json
+  s_b0e7bb6639a75b::t_d8547d4476f4db 3
+mcp-server/src/index.ts
+  s_b0e7bb6639a75b::t_94f47962ac716c 25,70-76,220,225,310,316,632,634,654,674,679,698,718,752,774,797,817,837,857,877,897,917,937,957,977,997,1017,1049,1074,1097,1142,1165,1193,1247,1295,1371
+mcp-server/src/rest-client.ts
+  s_b0e7bb6639a75b::t_65dd2c06c7d982 44,48,56
+package.json
+  s_b0e7bb6639a75b::t_e6fcb9b96a71a7 3
+rakazo/plugin.json
+  s_b0e7bb6639a75b::t_d0de25a980f643 4
+rakazo/skills/flowsery/SKILL.md
+  s_b0e7bb6639a75b::t_69100f1da50f7f 15,20,31,52-54,60,62-66,69,72-74,76-79
+skills/flowsery/SKILL.md
+  s_b0e7bb6639a75b::t_211abb4aee8417 8,34-35,48,50-52,92-94,165-167,202,205-207,209,249,269,274,279
+skills/flowsery/scripts/flowsery.js
+  s_b0e7bb6639a75b::t_aae3f2a2bb3df3 553,558,569
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "09144f08d68bcfcf2730807b9a701a3422068714",
+  "prompts": {},
+  "sessions": {
+    "s_7ee584234bcf11": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "2989f3f4-0f99-41cb-bcdd-0f686226c363",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Taras Shynkarenko <contact@tarasshynkarenko.com>"
+    },
+    "s_b0e7bb6639a75b": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "2445e196-4e59-4cc4-80d4-65a77adb4a31",
+        "model": "unknown"
+      },
+      "human_author": "Taras Shynkarenko <contact@tarasshynkarenko.com>"
+    }
+  }
+}
