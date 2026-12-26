@@ -41,11 +41,11 @@ function describe(status: number, body: ApiErrorBody, fallback: string, retryAft
 
   if (body.code === PERMISSION_DENIED) {
     const permission = body.requiredPermission ?? PRODUCT_PERMISSION;
-    return `Permission denied (${status}, ${PERMISSION_DENIED}): the role "${body.role ?? 'unknown'}" lacks ${permission}. ${sentence(apiMessage)} Stop and tell the user a workspace admin has to give them the Admin or Editor role, which hold ${PRODUCT_PERMISSION}, or connect with a key from a member who has it. ${FINAL}`;
+    return `Permission denied (${status}, ${PERMISSION_DENIED}): the role "${body.role ?? 'unknown'}" lacks ${permission}. ${sentence(apiMessage)} Stop and tell the user an admin of the account has to give them the Admin or Editor role, which hold ${PRODUCT_PERMISSION}, or connect with a key from a member who has it. ${FINAL}`;
   }
 
   if (body.code === TOKEN_ISSUER_LOST_ACCESS) {
-    return `This key no longer works (${status}, ${TOKEN_ISSUER_LOST_ACCESS}): the member who created it lost access to the workspace. Stop and ask the user for a key created by a current member. ${FINAL}`;
+    return `This key no longer works (${status}, ${TOKEN_ISSUER_LOST_ACCESS}): the member who created it lost access to the account. Stop and ask the user for a key created by a current member. ${FINAL}`;
   }
 
   if (body.code === OAUTH_ACCOUNT_NOT_FOUND) {
@@ -53,7 +53,7 @@ function describe(status: number, body: ApiErrorBody, fallback: string, retryAft
   }
 
   if (body.code === WORKSPACE_ACCESS_DENIED) {
-    return `Workspace not available (${status}, ${WORKSPACE_ACCESS_DENIED}): ${sentence(apiMessage)} Call list_workspaces and pass one of the returned ids as workspaceId, or leave workspaceId out to use the default workspace.`;
+    return `Account not available (${status}, ${WORKSPACE_ACCESS_DENIED}): ${sentence(apiMessage)} Call list_workspaces and pass one of the returned ids as workspaceId, or leave workspaceId out to use the default account.`;
   }
 
   if (body.code === SUBSCRIPTION_REQUIRED) {

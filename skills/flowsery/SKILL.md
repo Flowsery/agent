@@ -5,7 +5,7 @@ description: >
   Retrieve real-time visitor counts, time series data, breakdowns by 25 dimensions (device,
   page, country, referrer, campaign, channel, UTM params, exit links, etc.), visitor profiles
   with activity timelines, custom goal tracking, and revenue attribution.
-last-updated: 2026-12-22
+last-updated: 2026-12-26
 allowed-tools: Bash(./scripts/flowsery.js:*)
 ---
 
@@ -31,8 +31,8 @@ Update methods by installation type:
 
 1. Create a Flowsery account at [flowsery.com](https://flowsery.com)
 2. Add your website and install the tracking snippet
-3. Go to the workspace-level **API Tokens** page and create a workspace API token for API/MCP/OpenClaw access
-4. Store your API key in workspace `.env`:
+3. Go to the **API Tokens** page and create an API token for API/MCP/OpenClaw access
+4. Store your API key in the project's `.env`:
    ```
    FLOWSERY_API_KEY=flow_ws_xxxxx
    ```
@@ -45,9 +45,11 @@ Or run the setup command:
 
 Token types:
 
-- Workspace API tokens start with `flow_ws_`. Use these for agents, MCP, OpenClaw, and multi-website API access. They can list and query every website in the workspace.
+- API tokens start with `flow_ws_`. Use these for agents, MCP, OpenClaw, and multi-website API access. They can list and query every website in the account they were created in.
 - Website API keys start with `flow_`. Use these only for a single website, especially server-side event ingestion such as custom goals and payments.
-- When using a workspace token, call `websites` first and then pass `--website-id <id>` or `--domain <domain>` to analytics commands.
+- When using an API token, call `websites` first and then pass `--website-id <id>` or `--domain <domain>` to analytics commands.
+
+In command names, flags, fields and error messages, "workspace" means a Flowsery account, and a workspace id is the id of that account. Say "account" to the user, never "workspace", and name a website by its domain.
 
 ## Auth
 
@@ -87,9 +89,9 @@ Get your API key at: https://flowsery.com/api-tokens
 | Command                                   | Description                                          |
 | ----------------------------------------- | ---------------------------------------------------- |
 | `./scripts/flowsery.js setup --key <key>` | Configure API key                                    |
-| `./scripts/flowsery.js websites`          | List websites the token can read (id, domain, timezone, currency, KPI). Call first with a workspace token |
-| `./scripts/flowsery.js metadata`          | Website settings (domain, timezone, currency, KPI). Without `--website-id` on a workspace token it returns the website list |
-| `./scripts/flowsery.js workspaces`        | List the workspaces an OAuth sign-in can reach. Pass one to any command as `--workspace <id>` |
+| `./scripts/flowsery.js websites`          | List websites the token can read (id, domain, timezone, currency, KPI). Call first with an API token |
+| `./scripts/flowsery.js metadata`          | Website settings (domain, timezone, currency, KPI). Without `--website-id` on an API token it returns the website list |
+| `./scripts/flowsery.js workspaces`        | List the accounts an OAuth sign-in can reach. Pass an account's id to any command as `--workspace <id>` |
 | `./scripts/flowsery.js help`              | List all available commands                          |
 
 ### Analytics Queries
@@ -160,9 +162,9 @@ All breakdown commands return rows with `value`, `visitors`, `revenue` and `perc
 | `--timezone <IANA>`    | Timezone (e.g. `America/New_York`). Falls back to site default. |
 | `--limit <n>`          | Max rows (1-1000, default: 100), ordered by visitors descending |
 | `--offset <n>`         | Rows to skip; compare with `pagination.total`                   |
-| `--website-id <id>`    | Website to query when using a workspace token                   |
-| `--domain <domain>`    | Website domain to query when using a workspace token            |
-| `--workspace <id>`     | Sends `X-Workspace-Id` to pick the workspace for an OAuth sign-in that reaches several (any command). Ids come from `workspaces` |
+| `--website-id <id>`    | Website to query when using an API token                        |
+| `--domain <domain>`    | Website domain to query, instead of `--website-id`. Looked up in one account only: the one the API token belongs to, or with an OAuth sign-in the default one unless `--workspace` names another |
+| `--workspace <id>`     | Id of the account to work in, sent as `X-Workspace-Id`, for an OAuth sign-in that reaches several (any command). Ids come from `workspaces` |
 
 ### Filter Flags (all query commands)
 
@@ -197,14 +199,14 @@ The script prints the HTTP status and the JSON body. The body's `code`, when pre
 
 | Status | `code` or message                   | Meaning                                                                                         |
 | ------ | ----------------------------------- | ----------------------------------------------------------------------------------------------- |
-| 400    | `Website ID or domain is required`  | A workspace token needs `--website-id` or `--domain`. Run `websites` first                      |
+| 400    | `Website ID or domain is required`  | An API token needs `--website-id` or `--domain`. Run `websites` first                           |
 | 401    | `token_issuer_lost_access`          | The person who created the token was removed or deactivated. Create a new token                 |
 | 401    | invalid API key                     | The token is wrong, revoked, or not a Flowsery analytics token                                  |
-| 403    | `subscription_required`             | The workspace plan no longer includes API access. Stop and tell the user to renew               |
-| 403    | `workspace_access_denied`           | The request named a workspace the token does not belong to                                      |
-| 403    | `permission_denied`                 | The token's role lacks `flowsery.write` in this workspace. Ask a workspace admin for Editor or Admin |
+| 403    | `subscription_required`             | The account's plan no longer includes API access. Stop and tell the user to renew               |
+| 403    | `workspace_access_denied`           | The request named an account the token does not belong to                                       |
+| 403    | `permission_denied`                 | The token's role lacks `flowsery.write` in this account. Ask an admin of the account for Editor or Admin |
 | 403    | `Upgrade to view this issue`        | On a free trial only the first 10 AI-detected issues are readable                               |
-| 404    | website or visitor not found        | The id belongs to another workspace or website, or does not exist                               |
+| 404    | website or visitor not found        | The id or domain belongs to another account or website, or does not exist                       |
 | 409    | duplicate transaction id            | `payments:create` sent a transaction id that is already recorded for that website. The payment exists; do not resend |
 | 429    | rate limit                          | Wait the number of seconds in `Retry-After`                                                     |
 
@@ -244,7 +246,7 @@ Flowsery auto-classifies traffic into GA4-aligned channels:
 
 ## MCP Integration
 
-Flowsery has a native MCP server at `https://mcp.flowsery.com/mcp`. OAuth-capable clients connect with just the URL and sign in in the browser; that sign-in reaches every workspace the user belongs to (`list_workspaces`, then `workspaceId` on each tool). Clients without OAuth can send an API key instead:
+Flowsery has a native MCP server at `https://mcp.flowsery.com/mcp`. OAuth-capable clients connect with just the URL and sign in in the browser; that sign-in reaches every account the user belongs to (`list_workspaces`, then the account's id as `workspaceId` on each tool). Clients without OAuth can send an API key instead:
 
 ```json
 {
@@ -264,17 +266,17 @@ Flowsery has a native MCP server at `https://mcp.flowsery.com/mcp`. OAuth-capabl
 
 - **Read-only by default**: most commands are safe GET queries with no side effects
 - **Delete with caution**: `goals:delete` and `payments:delete` are irreversible; always confirm with the user before running
-- **Issue status is shared**: `issues:update` changes what everyone in the workspace sees; confirm before resolving or suspending
+- **Issue status is shared**: `issues:update` changes what everyone in the account sees; confirm before resolving or suspending
 - **Revenue data is sensitive**: when displaying payment or revenue data, ask the user about the appropriate level of detail
 - **Rate limits**: avoid polling `realtime` more than once per 5 seconds
 - **Date ranges**: when the user says "this month" or "last week", calculate the actual ISO dates; without dates the API uses the last 30 days ending now, so say which window the numbers cover
 - **Refunds**: reverse a charge with `payments:create --refund` and the original transaction id; `payments:delete` erases the record from every report
-- **Workspace tokens**: always call `websites` first, choose the correct website, and include `--website-id` or `--domain` on subsequent commands
+- **API tokens**: always call `websites` first, choose the correct website, and include `--website-id` or `--domain` on subsequent commands
 - **Timezone**: call `metadata --website-id <id>` first to get the site's timezone; use it for all subsequent queries
 
 ## Tips
 
-- Call `websites` first when using a workspace token; then call `metadata --website-id <id>` to get the site timezone and currency
+- Call `websites` first when using an API token; then call `metadata --website-id <id>` to get the site timezone and currency
 - Use `overview` for a quick health check of the site
 - Use `timeseries --interval day` for trend analysis and charting
 - Combine filters to drill down: `--filter_country "United States" --filter_device Mobile`

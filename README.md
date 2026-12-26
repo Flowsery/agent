@@ -37,7 +37,7 @@ The Claude Code plugin lives in [Flowsery/claude-plugin](https://github.com/Flow
 
 ## Setup by client
 
-The server answers an unauthenticated call with a 401 that points at its OAuth metadata, so every client below opens the Flowsery sign-in on its own. One sign-in reaches every workspace you belong to.
+The server answers an unauthenticated call with a 401 that points at its OAuth metadata, so every client below opens the Flowsery sign-in on its own. One sign-in reaches every Flowsery account you belong to.
 
 ### Claude.ai and Claude Desktop
 
@@ -177,11 +177,11 @@ Create an API token on [the API tokens page](https://flowsery.com/api-tokens) an
 
 28 tools. Every report takes a date range, a timezone and filters on country, region, city, device, browser, OS, page, hostname, referrer, channel and UTM parameters.
 
-### Workspaces and websites
+### Accounts and websites
 
 | Tool | What it does | Changes data |
 | --- | --- | --- |
-| `list_workspaces` | List the workspaces the sign-in can act in; pass an id as `workspaceId` to any other tool | No |
+| `list_workspaces` | List the accounts the sign-in can act in; pass an account's id as `workspaceId` to any other tool | No |
 | `list_websites` | List the websites the token can read, with domain, timezone, currency and KPI goal. Call it first | No |
 | `get_metadata` | One website's settings: domain, timezone, currency, KPI goal, logo and colors | No |
 
@@ -232,14 +232,16 @@ Create an API token on [the API tokens page](https://flowsery.com/api-tokens) an
 
 ## Roles, permissions and safety
 
-- Every call runs with the signed-in member's role in the workspace. Reads need `workspace.read`; tracking or deleting goals and payments and changing an issue's status need `flowsery.write`, which Admin and Editor hold.
+- Every call runs with the signed-in member's role in the account. Reads need `workspace.read`; tracking or deleting goals and payments and changing an issue's status need `flowsery.write`, which Admin and Editor hold.
 - Read-only tools carry `readOnlyHint`. Only `track_goal`, `delete_goals`, `track_payment`, `delete_payments` and `update_issue_status` change anything, so clients that confirm writes ask before those five. Payment tools change analytics records only; they never charge, refund or touch a payment provider.
 - Visitor tools return the analytics of your own websites. `get_realtime_map` rounds coordinates to 0.1 degrees, and no tool returns IP addresses or billing details.
-- A website key (`flow_`) reaches one website; a workspace token (`flow_ws_`) or an OAuth sign-in reaches every website in the workspace.
+- A website key (`flow_`) reaches one website; an API token (`flow_ws_`) reaches every website in one account, and an OAuth sign-in reaches every website in every account you belong to.
 
-## Workspaces
+## Several accounts
 
-An OAuth sign-in can reach several workspaces, each with its own data and your own role there. `list_workspaces` returns them, and every other tool takes an optional `workspaceId`, which the server sends as the `X-Workspace-Id` header. Without it a tool works in the workspace `list_workspaces` marks current. A `workspaceId` the sign-in cannot reach answers 403 with `code: workspace_access_denied`. An API key belongs to one workspace.
+One OAuth sign-in reaches your own Flowsery account and every account you were invited to, each with its own websites and your own role there. If you have several, name the account as well as the website's domain in your question, such as "for shop.example.com in the Acme account". A domain is looked up in one account only. If you don't name one, that is your default account.
+
+The API's name for an account is `workspace`. `list_workspaces` returns your accounts, and every other tool takes an optional `workspaceId`, the id of an account, which the server sends as the `X-Workspace-Id` header. Without it a tool works in the account `list_workspaces` marks current. A `workspaceId` the sign-in cannot reach answers 403 with `code: workspace_access_denied`. An API token belongs to one account, and a website key to one website.
 
 ## The skill
 
@@ -252,7 +254,7 @@ Or copy `skills/flowsery/` into your project's skills folder. Cursor can also re
 ### Setup
 
 1. Create an account at [flowsery.com](https://flowsery.com), add your website and install the tracking snippet.
-2. Create a workspace API token on the [API tokens page](https://flowsery.com/api-tokens).
+2. Create an API token on the [API tokens page](https://flowsery.com/api-tokens).
 3. Run:
    ```bash
    ./scripts/flowsery.js setup --key flow_ws_xxxxx
@@ -314,7 +316,7 @@ It sees what your Flowsery dashboard shows for your own websites: approximate lo
 Five tools write: `track_goal`, `delete_goals`, `track_payment`, `delete_payments` and `update_issue_status`. Everything else is read-only.
 
 **Does it work with several websites?**
-Yes. Call `list_websites` and pass a `websiteId` or `domain` to the report tools.
+Yes. Call `list_websites` and pass a `websiteId` or `domain` to the report tools. If the website is in an account that is not your default one, pass that account's `workspaceId` too.
 
 **What's the difference between this repo and Flowsery/claude-plugin or Flowsery/hermes-plugin?**
 Those are the Claude Code and Hermes Agent packages: OAuth only, with a skill that drives these MCP tools. This repo has the server's source, the API-key skill for `npx skills add` and the Gemini extension.

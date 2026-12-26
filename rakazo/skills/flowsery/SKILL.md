@@ -12,12 +12,12 @@ description: >
   issue fixed. Trigger it even for short asks like "traffic this week?", "top pages", "is
   checkout broken?", "how did the launch do" or "where do paying customers come from".
 metadata:
-  last-updated: "2026-12-22"
+  last-updated: "2026-12-26"
 ---
 
 # Flowsery
 
-You read the user's Flowsery workspace through the flowsery MCP server's tools. The
+You read the user's Flowsery account through the flowsery MCP server's tools. The
 plugin connects it to `https://mcp.flowsery.com/mcp` with OAuth. Each tool
 carries its own parameter descriptions; read them. This skill is the operating logic on top.
 
@@ -28,7 +28,7 @@ carries its own parameter descriptions; read them. This skill is the operating l
 
 | Job | Tools |
 |-----|-------|
-| Which workspace | `list_workspaces` |
+| Which account | `list_workspaces` |
 | Which websites, timezone, currency | `list_websites`, `get_metadata` |
 | Totals for a window | `get_overview` |
 | Trend over time | `get_timeseries` |
@@ -49,29 +49,34 @@ The server uses OAuth. There is no API key to set up, and you never handle one.
 - A 401 with `oauth_account_not_found` means the email they signed in with has no
   Flowsery account; the message names that email. Tell them to sign in again with the
   email they use on Flowsery, or create an account with this one first.
-- A 403 with `permission_denied` means their workspace role cannot use Flowsery. Editor and
-  Admin can; Contributor and Viewer cannot. A workspace admin has to change the role.
-- A 403 with `subscription_required` means the workspace plan no longer includes API
+- A 403 with `permission_denied` means their role in the account cannot use Flowsery. Editor and
+  Admin can; Contributor and Viewer cannot. An admin of the account has to change the role.
+- A 403 with `subscription_required` means the account's plan no longer includes API
   access. Signing in again will not help; the plan has to be renewed.
 - Never ask for an API key in chat. Never read keys from environment variables, config
   files or anywhere else on the machine. If the user pastes a key anyway, tell them to
   revoke it in Flowsery, because chat history is not a safe place for it.
 
-## Workspace and website selection
+## Account and website selection
 
-A sign-in reaches every workspace the user belongs to, and each workspace has its own
+In tool names, fields and error messages, "workspace" means a Flowsery account, and
+`workspaceId` is the id of that account. Say "account" to the user, never "workspace", and
+name a website by its domain.
+
+A sign-in reaches every account the user belongs to, and each account has its own
 websites. `list_workspaces` returns them with `id`, `name`, `organization`, `role`,
 `isDefault` and `current`. Every other tool takes an optional `workspaceId`; without it the
-tool works in the default workspace, the one marked `current`.
+tool works in the default account, the one marked `current`.
 
 1. Call `list_websites` first. It returns each website's `id`, `domain`, `timezone`,
-   `currency` and `kpi` in the workspace. If it lists nothing, or the site the user asks
-   about is missing, call `list_workspaces` and look in the other workspaces by passing
-   their `workspaceId`. If no workspace has a website, point the user to
+   `currency` and `kpi` in the account. If it lists nothing, or the site the user asks
+   about is missing, call `list_workspaces` and look in the other accounts by passing
+   their `workspaceId`. If no account has a website, point the user to
    https://flowsery.com to add one and install the tracking snippet.
-   Once you pick a workspace, pass the same `workspaceId` on every call about it: website
-   ids from one workspace do not exist in another.
-2. Every other tool takes `websiteId` or `domain` from that list. Omitting both fails with
+   Once you pick an account, pass the same `workspaceId` on every call about it: website
+   ids from one account do not exist in another.
+2. Every other tool takes `websiteId` or `domain` from that list. A `domain` is looked up in
+   one account only, the default one unless you pass `workspaceId`. Omitting both fails with
    "Website ID or domain is required". Ask which site when there are several and the
    question does not say.
 3. Call `get_metadata` with the chosen site to learn its timezone and currency, and pass
