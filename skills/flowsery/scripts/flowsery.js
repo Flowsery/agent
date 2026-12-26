@@ -550,12 +550,12 @@ const COMMANDS = {
       api_tokens: "https://flowsery.com/api-tokens",
       token_types: {
         workspace:
-          "flow_ws_ tokens can list/access every website in the workspace",
+          "flow_ws_ API tokens can list/access every website in one account",
         website: "flow_ keys access one website only",
       },
       global_flags: {
         "--workspace <id>":
-          "Sends X-Workspace-Id to pick the workspace for an OAuth sign-in that reaches several. List them with `workspaces`",
+          "Id of the Flowsery account to work in, sent as X-Workspace-Id, for an OAuth sign-in that reaches several. List them with `workspaces`",
       },
     });
   },
@@ -566,7 +566,7 @@ const main = async () => {
   const args = process.argv.slice(3);
   const { workspace } = parseArgs(args);
   if (workspace === true) {
-    error("--workspace needs a workspace id. Run: ./scripts/flowsery.js workspaces");
+    error("--workspace needs an account id. Run: ./scripts/flowsery.js workspaces");
     process.exit(1);
   }
   if (workspace) workspaceId = workspace;
